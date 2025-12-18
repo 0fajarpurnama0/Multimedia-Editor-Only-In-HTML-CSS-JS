@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Video Trimmer with FFmpeg WASM</title>
+    <link rel="stylesheet" href="nouislider-15.7.1.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <input type="file" id="upload" accept="video/*"><br><br>
+
+    <video id="video-element" controls playsinline></video>
+
+    <div id="slider-container"></div>
+    
+    <div class="controls-wrapper">
+        <div class="input-group">
+            <label>Start (sec)</label>
+            <input type="number" id="val-start" step="0.01" min="0">
+        </div>
+
+        <button id="trim-btn" disabled>Trim Video</button>
+
+        <div class="input-group">
+            <label>End (sec)</label>
+            <input type="number" id="val-end" step="0.01" min="0">
+        </div>
+    </div>
+
+    <a id="download-link" download="trimmed.mp4" style="display:none; margin-top: 10px; text-align: center;">Download Trimmed Video</a>
+
+    <p id="message"></p>
+
+    <script src="nouislider-15.7.1.min.js"></script>
+    <script src="coi-serviceworker-0.1.7.js"></script> 
+    <script src="ffmpeg-0.11.6.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
