@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Video Merger</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .file-list { margin: 20px 0; border: 1px solid #ddd; padding: 10px; min-height: 50px; }
+        .file-item { padding: 5px; border-bottom: 1px solid #eee; }
+        button { padding: 10px 20px; cursor: pointer; margin-right: 10px;}
+        #video-element { width: 100%; margin-top: 20px; background: #000; display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Video Merger (Concat)</h2>
+    
+    <input type="file" id="upload" accept="video/*" multiple>
+    
+    <div class="file-list" id="file-list">
+        No files selected.
+    </div>
+
+    <button id="merge-btn" disabled>Merge Videos</button>
+    <p id="message"></p>
+
+    <video id="video-element" controls playsinline></video>
+
+    <script src="../lib/coi-serviceworker.js"></script> 
+    <script src="../lib/ffmpeg-0.11.6.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
